@@ -1,48 +1,48 @@
 <x-guest.guest-layout>
 
     @push('styles')
-    <style>
-        #keuntungan .swiper-slide .team-content>div {
-            display: flex;
-            justify-content: center;
-        }
+        <style>
+            #keuntungan .swiper-slide .team-content>div {
+                display: flex;
+                justify-content: center;
+            }
 
-        #keuntungan .swiper-slide .team-content svg {
-            width: 74px;
-            margin-bottom: 3px;
-        }
+            #keuntungan .swiper-slide .team-content svg {
+                width: 74px;
+                margin-bottom: 3px;
+            }
 
-        #keuntungan .swiper-slide .team-content p {
-            margin-top: 6px;
-            font-weight: 700;
-            font-size: 18px;
-        }
+            #keuntungan .swiper-slide .team-content p {
+                margin-top: 6px;
+                font-weight: 700;
+                font-size: 18px;
+            }
 
-        form label {
-            font-weight: 600;
-        }
+            form label {
+                font-weight: 600;
+            }
 
-        label.error {
-            margin-top: 4px;
-            padding: 6px;
-            width: 100%;
-            background-color: #F9E4E8;
-            font-size: smaller;
-            color: red;
+            label.error {
+                margin-top: 4px;
+                padding: 6px;
+                width: 100%;
+                background-color: #F9E4E8;
+                font-size: smaller;
+                color: red;
 
-        }
+            }
 
-        input.error,
-        select.error,
-        textarea.error {
-            border: 1px solid red !important;
-        }
+            input.error,
+            select.error,
+            textarea.error {
+                border: 1px solid red !important;
+            }
 
-        iconify-icon {
-            font-size: 120px;
-            color: green;
-        }
-    </style>
+            iconify-icon {
+                font-size: 120px;
+                color: green;
+            }
+        </style>
     @endpush
 
     <!-- Hero Section -->
@@ -61,7 +61,7 @@
                             <div class="stat-item">
                                 <h3><span data-purecounter-start="0" data-purecounter-end="500"
                                         data-purecounter-duration="1" class="purecounter"></span>+</h3>
-                                <p>Total Keanggotaa</p>
+                                <p>Total Keanggotaan</p>
                             </div>
                             <div class="stat-item">
                                 <h3><span data-purecounter-start="0" data-purecounter-end="100"
@@ -105,45 +105,46 @@
                         <div class="step-item">
                             <div class="step-number">01</div>
                             <div class="step-content">
-                                <h3>Discovery &amp; Analysis</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus
-                                    nec ullamcorper mattis, pulvinar dapibus leo.</p>
+                                <h3>Isi Formulir Pengajuan</h3>
+                                <p>Hubungi TIM kami melalui whatsapp di 085894020453 atau email info@octanet.id . Lalu
+                                    lengkapi formulir yang diberikan dengan data diri dan data lokasi.</p>
                             </div>
                         </div>
 
                         <div class="step-item">
                             <div class="step-number">02</div>
                             <div class="step-content">
-                                <h3>Strategy Development</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus
-                                    nec ullamcorper mattis, pulvinar dapibus leo.</p>
+                                <h3>Survei dan Perencanaan</h3>
+                                <p>Tim kami akan meninjau titik jaringan terdekat dari lokasi anda lalu menyusun
+                                    rancangan jalur kabel.</p>
                             </div>
                         </div>
 
                         <div class="step-item">
                             <div class="step-number">03</div>
                             <div class="step-content">
-                                <h3>Implementation</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus
-                                    nec ullamcorper mattis, pulvinar dapibus leo.</p>
+                                <h3>Perizinan dan Administrasi</h3>
+                                <p>Tim kami akan melakukan proses perizinan dan administrasi yang dibutuhkan dilokasi.
+                                </p>
                             </div>
                         </div>
 
                         <div class="step-item">
                             <div class="step-number">04</div>
                             <div class="step-content">
-                                <h3>Monitoring &amp; Optimization</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus
-                                    nec ullamcorper mattis, pulvinar dapibus leo.</p>
+                                <h3>Perjanjian Kerja Sama & Instalasi</h3>
+                                <p>Penandatanganan Perjanjian Kerja Sama (PKS) dan instalasi jaringan akan dilakukan.
+                                    Termasuk serah terima perangkat, dan mempersiapkan akses ke sistem pengelolaan
+                                    pelanggan.</p>
                             </div>
                         </div>
 
                         <div class="step-item">
                             <div class="step-number">05</div>
                             <div class="step-content">
-                                <h3>Evaluation &amp; Reporting</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus
-                                    nec ullamcorper mattis, pulvinar dapibus leo.</p>
+                                <h3>Jaringan Aktif & Mulai Beroperasi</h3>
+                                <p>Proses aktivasi jaringan dilakukan, pemasangan ke pelanggan akan dilakukan dan area
+                                    Anda sudah siap beroperasi.</p>
                             </div>
                         </div>
                     </div>
@@ -303,66 +304,71 @@
                         </div>
                     </div>
                     @if (request()->query('regis'))
-                    <div class="col-lg-7" data-aos="fade-up" data-aos-delay="300">
-                        <div class="flex justify-center">
-                            <iconify-icon icon="lets-icons:check-fill"></iconify-icon>
+                        <div class="col-lg-7" data-aos="fade-up" data-aos-delay="300">
+                            <div class="flex justify-center">
+                                <iconify-icon icon="lets-icons:check-fill"></iconify-icon>
+                            </div>
+                            <div class="text-[20px] font-semibold text-black text-center">Pengajuan Menjadi Agen
+                                Berhasil
+                            </div>
+                            <div class="cta-content text-center">
+                                <p>Pastikan No. WhatsApp aktif agar tim kami mudah menghubungimu.</p>
+                                <p>#Salam Octanet. </p>
+                            </div>
                         </div>
-                        <div class="text-[20px] font-semibold text-black text-center">Pengajuan Menjadi Agen Berhasil
-                        </div>
-                        <div class="cta-content text-center">
-                            <p>Pastikan No. WhatsApp aktif agar tim kami mudah menghubungimu.</p>
-                            <p>#Salam Octanet. </p>
-                        </div>
-                    </div>
                     @else
-                    <div class="col-lg-7" data-aos="fade-up" data-aos-delay="300">
-                        <div class="cta-form">
-                            <form id="formDaftarAgen" action="{{route('keagenan.store')}}" method="post"
-                                class="php-email-form">
-                                @csrf
-                                <div class="row">
-                                    <div class="col-lg-12  form-group">
-                                        <label for="name" class="form-label">Nama Lengkap</label>
-                                        <input type="text" name="name" class="form-control">
+                        <div class="col-lg-7" data-aos="fade-up" data-aos-delay="300">
+                            <div class="cta-form">
+                                <form id="formDaftarAgen" action="{{ route('keagenan.store') }}" method="post"
+                                    class="php-email-form">
+                                    @csrf
+                                    <div class="row">
+                                        <div class="col-lg-12  form-group">
+                                            <label for="name" class="form-label">Nama Lengkap</label>
+                                            <input type="text" name="name" class="form-control">
+                                        </div>
+                                        <div class="col-lg-6 form-group mt-3">
+                                            <label for="no_hp" class="form-label">Nomor Telepon/HP Aktif</label>
+                                            <input type="text" class="form-control" name="no_telp"
+                                                placeholder="08123456789">
+                                        </div>
+                                        <div class="col-lg-6 form-group mt-3">
+                                            <label for="email" class="form-label">Email</label>
+                                            <input type="text" class="form-control" name="email"
+                                                placeholder="">
+                                        </div>
+                                        <div class="col-lg-12 form-group mt-3">
+                                            <label class="form-label d-block">Alamat Lengkap</label>
+                                            <textarea name="alamat" class="w-[100%] p-[15px] mb-[-7px] border-slate-300 rounded-md" rows="5"
+                                                id=""></textarea>
+                                        </div>
+                                        <div class="col-4 form-group mt-3">
+                                            <label for="rt" class="form-label">RT</label>
+                                            <input type="text" class="form-control" name="rt"
+                                                placeholder="">
+                                        </div>
+                                        <div class="col-4 form-group mt-3">
+                                            <label for="rw" class="form-label">RW</label>
+                                            <input type="text" class="form-control" name="rw"
+                                                placeholder="">
+                                        </div>
+                                        <div class="col-4 form-group mt-3">
+                                            <label for="kd_pos" class="form-label">Kode Pos</label>
+                                            <input type="text" class="form-control" name="kd_pos"
+                                                placeholder="">
+                                        </div>
+                                        <div class="my-3">
+                                            <div class="loading">Loading</div>
+                                            <div class="error-message"></div>
+                                            <div class="sent-message">Your message has been sent. Thank you!</div>
+                                        </div>
+                                        <div class="text-center">
+                                            <button type="submit">Daftar</button>
+                                        </div>
                                     </div>
-                                    <div class="col-lg-6 form-group mt-3">
-                                        <label for="no_hp" class="form-label">Nomor Telepon/HP Aktif</label>
-                                        <input type="text" class="form-control" name="no_telp"
-                                            placeholder="08123456789">
-                                    </div>
-                                    <div class="col-lg-6 form-group mt-3">
-                                        <label for="email" class="form-label">Email</label>
-                                        <input type="text" class="form-control" name="email" placeholder="">
-                                    </div>
-                                    <div class="col-lg-12 form-group mt-3">
-                                        <label class="form-label d-block">Alamat Lengkap</label>
-                                        <textarea name="alamat" class="w-[100%] p-[15px] mb-[-7px] border-slate-300 rounded-md" rows="5"
-                                            id=""></textarea>
-                                    </div>
-                                    <div class="col-4 form-group mt-3">
-                                        <label for="rt" class="form-label">RT</label>
-                                         <input type="text" class="form-control" name="rt" placeholder="">
-                                    </div>
-                                    <div class="col-4 form-group mt-3">
-                                        <label for="rw" class="form-label">RW</label>
-                                         <input type="text" class="form-control" name="rw" placeholder="">
-                                    </div>
-                                    <div class="col-4 form-group mt-3">
-                                        <label for="kd_pos" class="form-label">Kode Pos</label>
-                                         <input type="text" class="form-control" name="kd_pos" placeholder="">
-                                    </div>
-                                    <div class="my-3">
-                                        <div class="loading">Loading</div>
-                                        <div class="error-message"></div>
-                                        <div class="sent-message">Your message has been sent. Thank you!</div>
-                                    </div>
-                                    <div class="text-center">
-                                        <button type="submit">Daftar</button>
-                                    </div>
-                                </div>
-                            </form>
+                                </form>
+                            </div>
                         </div>
-                    </div>
                     @endif
                 </div>
             </div>
@@ -370,62 +376,62 @@
     </section><!-- /Consultation Section -->
 
     @push('scripts')
-    <script src="{{asset('assets/back/js/jquery.validate.min.js')}}"></script>
-    <script>
-        $('#formDaftarAgen').validate({
-            rules: {
-                name: {
-                    required: true,
-                    minlength: 5
+        <script src="{{ asset('assets/back/js/jquery.validate.min.js') }}"></script>
+        <script>
+            $('#formDaftarAgen').validate({
+                rules: {
+                    name: {
+                        required: true,
+                        minlength: 5
+                    },
+                    no_telp: {
+                        required: true
+                    },
+                    email: {
+                        email: true,
+                        required: true
+                    },
+                    alamat: {
+                        required: true
+                    },
+                    rt: {
+                        required: true
+                    },
+                    rw: {
+                        required: true
+                    },
+                    kd_pos: {
+                        required: true
+                    },
                 },
-                no_telp: {
-                    required: true
-                },
-                email: {
-                    email: true,
-                    required: true
-                },
-                alamat: {
-                    required: true
-                },
-                rt: {
-                    required: true
-                },
-                rw: {
-                    required: true
-                },
-                kd_pos: {
-                    required: true
-                },
-            },
-            messages: {
-                name: {
-                    minlength: "Minimal 5 karakter !",
-                    required: "Nama Lengkap harus di isi !"
-                },
-                no_telp: {
-                    required: "Nomor Telepon/HP harus di isi !",
-                    number: true
-                },
-                email: {
-                    email: "Masukan email dengan benar !",
-                    required: "Email harus di isi !"
-                },
-                alamat: {
-                    required: "Alamat Lengkap harus di isi !"
-                },
-                rt: {
-                    required: "RT harus di isi !"
-                },
-                rw: {
-                    required: "RW harus di isi !"
-                },
-                kd_pos: {
-                    required: "Kode Pos harus di isi !"
-                },
-            }
-        })
-    </script>
+                messages: {
+                    name: {
+                        minlength: "Minimal 5 karakter !",
+                        required: "Nama Lengkap harus di isi !"
+                    },
+                    no_telp: {
+                        required: "Nomor Telepon/HP harus di isi !",
+                        number: true
+                    },
+                    email: {
+                        email: "Masukan email dengan benar !",
+                        required: "Email harus di isi !"
+                    },
+                    alamat: {
+                        required: "Alamat Lengkap harus di isi !"
+                    },
+                    rt: {
+                        required: "RT harus di isi !"
+                    },
+                    rw: {
+                        required: "RW harus di isi !"
+                    },
+                    kd_pos: {
+                        required: "Kode Pos harus di isi !"
+                    },
+                }
+            })
+        </script>
     @endpush
 
 </x-guest.guest-layout>
