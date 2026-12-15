@@ -61,7 +61,7 @@
                             <div class="stat-item">
                                 <h3><span data-purecounter-start="0" data-purecounter-end="500"
                                         data-purecounter-duration="1" class="purecounter"></span>+</h3>
-                                <p>Total Keanggotaan</p>
+                                <p>Total Keanggotaa</p>
                             </div>
                             <div class="stat-item">
                                 <h3><span data-purecounter-start="0" data-purecounter-end="100"
