@@ -8,6 +8,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <!--favicon icon-->
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/front-new/img/favicons/favicon-16x16.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" {{ asset('assets/front-new/img/favicons/favicon-16x16.png') }}>
     <meta name="msapplication-TileColor" content="#ffffff">
     <meta name="theme-color" content="#ffffff">
