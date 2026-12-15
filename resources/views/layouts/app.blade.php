@@ -11,10 +11,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- Place favicon.ico in the root directory -->
-    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicon.svg">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/front-new/img/favicons/favicon-16x16.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" {{ asset('assets/front-new/img/favicons/favicon-16x16.png') }}>
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="theme-color" content="#ffffff">
 
     <!-- CSS here -->
-    <link rel="stylesheet" href="{{asset('assets/front-new/css/bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets/front-new/css/bootstrap.min.css') }}">
     <!-- <link rel="stylesheet" href="{{ asset('assets/front-new/css/flaticon_akhas.css') }}"> -->
     <link rel="stylesheet" href="{{ asset('assets/front-new/css/meanmenu.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/front-new/css/swiper-bundle.min.css') }}">
@@ -25,7 +28,7 @@
     <link rel="stylesheet" href="{{ asset('assets/front-new/css/nice-select.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/front-new/css/fontawesome-pro.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/front-new/css/spacing.css') }}">
-    <link rel="stylesheet" href="{{asset('assets/front-new/css/responsive.css')}}">
+    <link rel="stylesheet" href="{{ asset('assets/front-new/css/responsive.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/front-new/css/main.css') }}">
     <script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
 
