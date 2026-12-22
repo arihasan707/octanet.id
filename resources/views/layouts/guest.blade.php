@@ -14,7 +14,7 @@
     <meta name="theme-color" content="#ffffff">
     <meta property="og:title" content="OCTAnet - Internet Service Provider">
     <meta property="og:description" content="Lengkapi data verifikasi untuk bergabung menjadi agen resmi OCTAnet.">
-    <meta property="og:image" content="{{ asset('assets/front-new/img/logo-octanet.png') }}">
+    <meta property="og:image" content="{{ asset('assets/front-new/img/og-octanet.jpg') }}">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
