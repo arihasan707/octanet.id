@@ -7,8 +7,16 @@
     <!--title-->
     <title>{{ config('app.name', 'Laravel') }}</title>
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <meta name="description" content="">
     <meta name="keywords" content="">
+
+    <meta property="og:title" content="OCTAnet - Internet Service Provider">
+    <meta property="og:description" content="Lengkapi data verifikasi untuk bergabung menjadi agen resmi OCTAnet.">
+    <meta property="og:image" content="{{ asset('assets/front-new/img/og-octanet.jpg') }}">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:type" content="website">
 
     <!-- Favicons -->
     <!-- Place favicon.ico in the root directory -->
