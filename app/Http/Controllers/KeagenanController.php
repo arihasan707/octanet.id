@@ -64,7 +64,7 @@ class KeagenanController extends Controller
             Log::error('Gagal mengirim WA Notif pendaftaran agen: ' . $e->getMessage());
         }
 
-        Alert::alert('Pendaftaran Berhasil', 'Link verifikasi telah dikirim ke WhatsApp kamu', 'success');
+        Alert::alert('Pendaftaran Berhasil', 'Terima kasih telah mendaftar. Tautan verifikasi telah dikirimkan ke nomor whatsApp anda. Mohon segera lengkapi proses verifikasi.', 'success');
         return redirect('/info-keagenan#daftar-agen')->with('regis_success', true);
     }
 
