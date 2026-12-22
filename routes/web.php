@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AgenController;
 use App\Models\Area;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
@@ -35,11 +36,17 @@ Route::middleware('guestOnly')->group(function () {
 
     Route::get('/berita-dan-artikel', [BeritaArtikelController::class, 'index'])->name('berita-artikel');
 
-    Route::middleware('parameter')->get('/info-keagenan', [KeagenanController::class, 'index'])->name('keagenan');
+    Route::controller(KeagenanController::class)->name('keagenan')->group(function () {
+        // Route dengan middleware 'parameter'
+        Route::middleware('parameter')->group(function () {
+            Route::get('/info-keagenan', 'index'); // name: keagenan
+            Route::get('/agen/form-data', 'daftar')->name('.daftar'); // name: keagenan.daftar
+        });
 
-    Route::post('/info-keagenan/store', [KeagenanController::class, 'store'])->name('keagenan.store');
-
-    Route::middleware('parameter')->get('/agen/form-data', [KeagenanController::class, 'daftar'])->name('keagenan.daftar');
+        // Route POST (tanpa middleware 'parameter')
+        Route::post('/info-keagenan/store', 'store')->name('.store'); // name: keagenan.store
+        Route::post('/agen/form-data', 'verifikasi')->name('.verifikasi');
+    });
 });
 
 Route::middleware('auth')->group(function () {
@@ -68,37 +75,90 @@ Route::middleware(['auth', 'agenMiddleware'])->group(function () {
     // Route::get('agen/pelanggan/histori-pembayaran', [PaymentController::class])->name('agen.historiPembayaran');
 });
 
-Route::middleware(['auth', 'adminMiddleware'])->group(function () {
-    Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+Route::middleware(['auth', 'adminMiddleware'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        // Dashboard
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    //produk
-    Route::get('/admin/produk', [ProductController::class, 'index'])->name('admin.product');
-    Route::post('/admin/produk/store', [ProductController::class, 'store'])->name('admin.product.store');
-    Route::post('/admin/produk/store', [ProductController::class, 'store'])->name('admin.product.store');
-    Route::delete('/admin/produk/{id}/delete', [ProductController::class, 'destroy'])->name('admin.product.delete');
-    //kategori produk
-    Route::get('/admin/produk/kategori', [KategoriController::class, 'index'])->name('admin.product.kategori');
-    Route::post('/admin/produk/kategori/store', [KategoriController::class, 'store'])->name('admin.product.kategori.store');
-    //area coverage
-    Route::get('/admin/area', [AreaController::class, 'index'])->name('admin.area');
-    Route::post('/admin/area/store', [AreaController::class, 'store'])->name('admin.area.store');
-    Route::post('/admin/area/update', [AreaController::class, 'update'])->name('admin.area.update');
-    //permintaan agen baru
-    Route::get('/admin/req/agen-baru', [PermintaanAgenBaruController::class, 'index'])->name('admin.req.agen');
-    //permintaan pelanggan baru
-    Route::get('/admin/req/pelanggan-baru', [PermintaanPelangganBaruController::class, 'index'])->name('admin.req.pelanggan');
-    Route::post('/admin/req/pelanggan-baru/{id}/update', [PermintaanPelangganBaruController::class, 'update'])->name('admin.req.pelanggan.update');
-    //permintaan pencairan dana
-    Route::get('/admin/req/pencairan-dana', [PermintaanPencairanDanaController::class, 'index'])->name('admin.req.pencairan');
-    Route::post('/admin/req/pencairan-dana/{pencairan}/update', [PermintaanPencairanDanaController::class, 'update'])->name('admin.req.pencairan.update');
-    //pelanggan
-    Route::get('/admin/pelanggan', [adminPelangganController::class, 'index'])->name('admin.pelanggan');
-    Route::post('/admin/pelanggan/{id}/update', [adminPelangganController::class, 'update'])->name('admin.pelanggan.update');
-    Route::get('/admin/download/{filename}', [adminPelangganController::class, 'download'])->name('admin.download');
-    //banner
-    Route::get('/admin/banner', [BannerController::class, 'index'])->name('admin.banner');
-    Route::post('/admin/banner/store', [BannerController::class, 'store'])->name('admin.banner.store');
-    Route::delete('/admin/banner/{id}/delete', [BannerController::class, 'destroy']);
-});
+        // Produk & Kategori
+        Route::prefix('produk')->name('product')->group(function () {
+            Route::controller(ProductController::class)->group(function () {
+                Route::get('/', 'index');
+                Route::post('/store', 'store')->name('.store');
+                Route::put('/{id}/update', 'update')->name('.update');
+                Route::delete('/{id}/delete', 'destroy')->name('.delete');
+            });
+
+            Route::prefix('kategori')
+                ->name('.kategori')
+                ->controller(KategoriController::class)
+                ->group(function () {
+                    Route::get('/', 'index');
+                    Route::post('/store', 'store')->name('.store');
+                });
+        });
+
+        // Area Coverage
+        Route::prefix('area')
+            ->name('area')
+            ->controller(AreaController::class)
+            ->group(function () {
+                Route::get('/', 'index');
+                Route::post('/store', 'store')->name('.store');
+                Route::post('/update', 'update')->name('.update');
+            });
+
+        // Permintaan Agen Baru & Verifikasi
+        Route::controller(PermintaanAgenBaruController::class)->group(function () {
+            Route::get('/req/agen-baru', 'index')->name('req.agen');
+            Route::put('/agen/{id}/verifikasi', 'verifikasi')->name('agen.verifikasi');
+        });
+
+        // Permintaan Pelanggan Baru
+        Route::prefix('req/pelanggan-baru')
+            ->name('req.pelanggan')
+            ->controller(PermintaanPelangganBaruController::class)
+            ->group(function () {
+                Route::get('/', 'index');
+                Route::post('/{id}/update', 'update')->name('.update');
+            });
+
+        // Permintaan Pencairan Dana
+        Route::prefix('req/pencairan-dana')
+            ->name('req.pencairan')
+            ->controller(PermintaanPencairanDanaController::class)
+            ->group(function () {
+                Route::get('/', 'index');
+                Route::post('/{pencairan}/update', 'update')->name('.update');
+            });
+
+        // Pelanggan
+        Route::controller(adminPelangganController::class)->group(function () {
+            Route::get('/pelanggan', 'index')->name('pelanggan');
+            Route::post('/pelanggan/{id}/update', 'update')->name('pelanggan.update');
+            Route::get('/download/{filename}', 'download')->name('download');
+        });
+
+        Route::prefix('agen')
+            ->name('agen')
+            ->controller(AgenController::class)
+            ->group(function () {
+                Route::get('/', 'index');
+                Route::put('/{id}/update', 'update')->name('.update');
+                Route::patch('/{id}/toggle-status', 'toggleStatus')->name('.toggle');
+            });
+
+        // Banner
+        Route::prefix('banner')
+            ->name('banner')
+            ->controller(BannerController::class)
+            ->group(function () {
+                Route::get('/', 'index');
+                Route::post('/store', 'store')->name('.store');
+                Route::delete('/{id}/delete', 'destroy')->name('.delete');
+            });
+    });
 
 require __DIR__ . '/auth.php';

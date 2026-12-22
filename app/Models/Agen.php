@@ -9,12 +9,18 @@ class Agen extends Model
 {
     protected $fillable = [
         'nama',
-        'email',
         'no_telp',
+        'email',
         'alamat',
         'rt',
         'rw',
         'kd_pos',
+        'is_active',
+        'nik',
+        'foto_ktp',
+        'foto_selfie',
+        'status',
+        'catatan',
     ];
 
     /**

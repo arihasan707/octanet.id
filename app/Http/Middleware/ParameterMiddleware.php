@@ -20,15 +20,17 @@ class ParameterMiddleware
     {
         if ($request->query('regis')) {
             try {
-                $param = Crypt::decrypt($request->query('regis'));
-                $cek = Agen::where('no_telp', $param['no_telp'])->exists();
-                if ($cek) {
-                    return $next($request);
+                $id = Crypt::decryptString($request->query('regis'));
+                $cek = Agen::where('id', $id)->exists();
+
+                if (!$cek) {
+                    return redirect()->route('keagenan');
                 }
             } catch (DecryptException $e) {
                 return redirect()->route('keagenan');
             }
         }
+
         return $next($request);
     }
 }

@@ -13,8 +13,8 @@
     <div class="sidebar-menu-area">
         <ul class="sidebar-menu" id="sidebar-menu">
             <li>
-                <a href="{{route('admin.dashboard')}}"
-                    class="{{request()->is('admin/dashboard') ? 'active-page' : ''}}">
+                <a href="{{ route('admin.dashboard') }}"
+                    class="{{ request()->is('admin/dashboard') ? 'active-page' : '' }}">
                     <iconify-icon icon="solar:home-smile-angle-outline" class="menu-icon"></iconify-icon>
                     <span>Dashboard</span>
                 </a>
@@ -26,12 +26,12 @@
                 </a>
                 <ul class="sidebar-submenu">
                     <li>
-                        <a href="{{route('admin.req.agen')}}"><i
+                        <a href="{{ route('admin.req.agen') }}"><i
                                 class="ri-circle-fill circle-icon text-red-600 w-auto"></i>
                             Agen</a>
                     </li>
                     <li>
-                        <a href="{{route('admin.req.pelanggan')}}"><i
+                        <a href="{{ route('admin.req.pelanggan') }}"><i
                                 class="ri-circle-fill circle-icon text-primary-600 w-auto"></i>
                             Pelanggan</a>
                     </li>
@@ -49,9 +49,15 @@
                 </a>
             </li>
             <li>
-                <a href="{{route('admin.pelanggan')}}">
+                <a href="{{ route('admin.pelanggan') }}">
                     <iconify-icon icon="proicons:person" class="menu-icon"></iconify-icon>
                     <span>Pelanggan</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ route('admin.agen') }}">
+                    <iconify-icon icon="fluent:person-briefcase-16-regular" class="menu-icon"></iconify-icon>
+                    <span>Agen</span>
                 </a>
             </li>
             <li class="sidebar-menu-group-title active">Tampilan Web Utama</li>
@@ -62,19 +68,19 @@
                 </a>
                 <ul class="sidebar-submenu">
                     <li>
-                        <a href="{{route('admin.product.kategori')}}"><i
+                        <a href="{{ route('admin.product.kategori') }}"><i
                                 class="ri-circle-fill circle-icon text-red-600 w-auto"></i>
                             Kategori</a>
                     </li>
                     <li>
-                        <a href="{{route('admin.product')}}"><i
+                        <a href="{{ route('admin.product') }}"><i
                                 class="ri-circle-fill circle-icon text-primary-600 w-auto"></i>
                             Produk List</a>
                     </li>
                 </ul>
             </li>
             <li>
-                <a href="{{route('admin.banner')}}">
+                <a href="{{ route('admin.banner') }}">
                     <iconify-icon icon="uil:image" class="menu-icon"></iconify-icon>
                     <span>Banner</span>
                 </a>

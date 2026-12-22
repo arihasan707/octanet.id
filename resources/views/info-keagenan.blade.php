@@ -2,6 +2,19 @@
 
     @push('styles')
         <style>
+            label.error {
+                color: #dc3545;
+                font-size: 0.875rem;
+                margin-top: 4px;
+                display: block;
+            }
+
+            input.error,
+            textarea.error {
+                border-color: #dc3545;
+            }
+        </style>
+        <style>
             #keuntungan .swiper-slide .team-content>div {
                 display: flex;
                 justify-content: center;
@@ -303,66 +316,97 @@
                                 Selanjutnya Anda akan dihubungi oleh tim kami untuk verifikasi.</p>
                         </div>
                     </div>
-                    @if (request()->query('regis'))
+
+                    @if (session('regis_success'))
                         <div class="col-lg-7" data-aos="fade-up" data-aos-delay="300">
                             <div class="flex justify-center">
                                 <iconify-icon icon="lets-icons:check-fill"></iconify-icon>
                             </div>
-                            <div class="text-[20px] font-semibold text-black text-center">Pengajuan Menjadi Agen
-                                Berhasil
+                            <div class="text-[20px] font-semibold text-black text-center">
+                                Pengajuan Menjadi Agen Berhasil
                             </div>
                             <div class="cta-content text-center">
                                 <p>Pastikan No. WhatsApp aktif agar tim kami mudah menghubungimu.</p>
-                                <p>#Salam Octanet. </p>
+                                <p>#Salam Octanet.</p>
                             </div>
                         </div>
                     @else
                         <div class="col-lg-7" data-aos="fade-up" data-aos-delay="300">
                             <div class="cta-form">
-                                <form id="formDaftarAgen" action="{{ route('keagenan.store') }}" method="post"
-                                    class="php-email-form">
+                                <form id="formDaftarAgen" action="{{ route('keagenan.store') }}" method="post">
                                     @csrf
                                     <div class="row">
-                                        <div class="col-lg-12  form-group">
+                                        <div class="col-lg-12 form-group">
                                             <label for="name" class="form-label">Nama Lengkap</label>
-                                            <input type="text" name="name" class="form-control">
+                                            <input type="text" id="name" name="name"
+                                                class="form-control @error('name') is-invalid @enderror"
+                                                value="{{ old('name') }}">
+                                            @error('name')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
                                         </div>
+
                                         <div class="col-lg-6 form-group mt-3">
-                                            <label for="no_hp" class="form-label">Nomor Telepon/HP Aktif</label>
-                                            <input type="text" class="form-control" name="no_telp"
-                                                placeholder="08123456789">
+                                            <label for="no_telp" class="form-label">Nomor Telepon/HP Aktif</label>
+                                            <input type="tel" id="no_telp" name="no_telp"
+                                                class="form-control @error('no_telp') is-invalid @enderror"
+                                                placeholder="08123456789" value="{{ old('no_telp') }}">
+                                            @error('no_telp')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
                                         </div>
+
                                         <div class="col-lg-6 form-group mt-3">
                                             <label for="email" class="form-label">Email</label>
-                                            <input type="text" class="form-control" name="email"
-                                                placeholder="">
+                                            <input type="email" id="email" name="email"
+                                                class="form-control @error('email') is-invalid @enderror"
+                                                value="{{ old('email') }}">
+                                            @error('email')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
                                         </div>
+
                                         <div class="col-lg-12 form-group mt-3">
-                                            <label class="form-label d-block">Alamat Lengkap</label>
-                                            <textarea name="alamat" class="w-[100%] p-[15px] mb-[-7px] border-slate-300 rounded-md" rows="5"
-                                                id=""></textarea>
+                                            <label for="alamat" class="form-label d-block">Alamat Lengkap</label>
+                                            <textarea id="alamat" name="alamat"
+                                                class="w-[100%] p-[15px] mb-[-7px] border-slate-300 rounded-md @error('alamat') is-invalid @enderror"
+                                                rows="5">{{ old('alamat') }}</textarea>
+                                            @error('alamat')
+                                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                                            @enderror
                                         </div>
+
                                         <div class="col-4 form-group mt-3">
                                             <label for="rt" class="form-label">RT</label>
-                                            <input type="text" class="form-control" name="rt"
-                                                placeholder="">
+                                            <input type="text" id="rt" name="rt"
+                                                class="form-control @error('rt') is-invalid @enderror"
+                                                value="{{ old('rt') }}">
+                                            @error('rt')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
                                         </div>
+
                                         <div class="col-4 form-group mt-3">
                                             <label for="rw" class="form-label">RW</label>
-                                            <input type="text" class="form-control" name="rw"
-                                                placeholder="">
+                                            <input type="text" id="rw" name="rw"
+                                                class="form-control @error('rw') is-invalid @enderror"
+                                                value="{{ old('rw') }}">
+                                            @error('rw')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
                                         </div>
+
                                         <div class="col-4 form-group mt-3">
                                             <label for="kd_pos" class="form-label">Kode Pos</label>
-                                            <input type="text" class="form-control" name="kd_pos"
-                                                placeholder="">
+                                            <input type="text" id="kd_pos" name="kd_pos"
+                                                class="form-control @error('kd_pos') is-invalid @enderror"
+                                                value="{{ old('kd_pos') }}">
+                                            @error('kd_pos')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
                                         </div>
-                                        <div class="my-3">
-                                            <div class="loading">Loading</div>
-                                            <div class="error-message"></div>
-                                            <div class="sent-message">Your message has been sent. Thank you!</div>
-                                        </div>
-                                        <div class="text-center">
+
+                                        <div class="text-center mt-4">
                                             <button type="submit">Daftar</button>
                                         </div>
                                     </div>
@@ -373,7 +417,7 @@
                 </div>
             </div>
         </div>
-    </section><!-- /Consultation Section -->
+    </section>
 
     @push('scripts')
         <script src="{{ asset('assets/back/js/jquery.validate.min.js') }}"></script>
@@ -385,52 +429,67 @@
                         minlength: 5
                     },
                     no_telp: {
-                        required: true
+                        required: true,
+                        digits: true,
+                        minlength: 10,
+                        maxlength: 15
                     },
                     email: {
-                        email: true,
-                        required: true
+                        required: true,
+                        email: true
                     },
                     alamat: {
                         required: true
                     },
                     rt: {
-                        required: true
+                        required: true,
+                        digits: true
                     },
                     rw: {
-                        required: true
+                        required: true,
+                        digits: true
                     },
                     kd_pos: {
-                        required: true
-                    },
+                        required: true,
+                        digits: true,
+                        minlength: 5,
+                        maxlength: 5
+                    }
                 },
                 messages: {
                     name: {
-                        minlength: "Minimal 5 karakter !",
-                        required: "Nama Lengkap harus di isi !"
+                        required: "Nama Lengkap harus diisi!",
+                        minlength: "Minimal 5 karakter!"
                     },
                     no_telp: {
-                        required: "Nomor Telepon/HP harus di isi !",
-                        number: true
+                        required: "Nomor Telepon/HP harus diisi!",
+                        digits: "Nomor Telepon/HP hanya boleh berisi angka!",
+                        minlength: "Minimal 10 digit!",
+                        maxlength: "Maksimal 15 digit!"
                     },
                     email: {
-                        email: "Masukan email dengan benar !",
-                        required: "Email harus di isi !"
+                        required: "Email harus diisi!",
+                        email: "Masukkan email dengan benar!"
                     },
                     alamat: {
-                        required: "Alamat Lengkap harus di isi !"
+                        required: "Alamat Lengkap harus diisi!"
                     },
                     rt: {
-                        required: "RT harus di isi !"
+                        required: "RT harus diisi!",
+                        digits: "RT harus berupa angka!"
                     },
                     rw: {
-                        required: "RW harus di isi !"
+                        required: "RW harus diisi!",
+                        digits: "RW harus berupa angka!"
                     },
                     kd_pos: {
-                        required: "Kode Pos harus di isi !"
-                    },
+                        required: "Kode Pos harus diisi!",
+                        digits: "Kode Pos harus berupa angka!",
+                        minlength: "Kode Pos harus 5 digit!",
+                        maxlength: "Kode Pos harus 5 digit!"
+                    }
                 }
-            })
+            });
         </script>
     @endpush
 

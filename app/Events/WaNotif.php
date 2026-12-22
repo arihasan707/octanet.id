@@ -12,29 +12,19 @@ use Illuminate\Queue\SerializesModels;
 
 class WaNotif
 {
-    use Dispatchable, InteractsWithSockets, SerializesModels;
+    use Dispatchable, SerializesModels;
 
-    public $nomor;
-    public $pesan;
+    public string $nomor;
+    public string $pesan;
 
-    /**
-     * Create a new event instance.
-     */
     public function __construct(string $nomor, string $pesan)
     {
-        $this->nomor = $nomor;
-        $this->pesan = $pesan;
-    }
+        $wa = preg_replace('/[^0-9]/', '', $nomor);
+        if (str_starts_with($wa, '0')) {
+            $wa = '62' . substr($wa, 1);
+        }
 
-    /**
-     * Get the channels the event should broadcast on.
-     *
-     * @return array<int, \Illuminate\Broadcasting\Channel>
-     */
-    public function broadcastOn(): array
-    {
-        return [
-            new PrivateChannel('channel-name'),
-        ];
+        $this->nomor = $wa;
+        $this->pesan = $pesan;
     }
 }

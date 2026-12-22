@@ -1,26 +1,13 @@
 <x-admin.app-layout>
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-24">
-        <h6 class="fw-semibold mb-0">Kategori</h6>
-        <ul class="d-flex align-items-center gap-2">
-            <li class="fw-medium">
-                <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-1 hover-text-primary">
-                    <iconify-icon icon="solar:home-smile-angle-outline" class="icon text-lg"></iconify-icon>
-                    Dashboard
-                </a>
-            </li>
-            <li>-</li>
-            <li class="fw-medium">Produk</li>
-            <li>-</li>
-            <li class="fw-medium">Kategori</li>
-        </ul>
-    </div>
+
+     <x-admin.breadcrumb title="Kategori" :items="[['label' => 'Produk', 'url' => '#'], 'Kategori']" />
 
     <div class="row flex justify-center">
         <div class="col-8">
 
             <div class="card basic-data-table">
                 <div class="card-header flex justify-between items-center">
-                    <h5 class="card-title mb-0">Daftar Kategori</h5>
+                    <h5 class="card-title mb-0">Data List</h5>
                     <button type="button" class="btn btn-primary text-white radius-8 px-16 py-9" data-bs-toggle="modal"
                         data-bs-target="#addKategoriModal">Tambah Data</button>
                 </div>

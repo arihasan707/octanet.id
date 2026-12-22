@@ -15851,13 +15851,13 @@ td.fc-header-center {
 .sidebar-menu .sidebar-submenu {
     padding-block-start: 0.75rem;
     display: none;
-    padding-inline-start: 1.5rem;
+    padding-inline-start: 1.2rem;
     transition: none;
 }
 
 @media (min-width: 1650px) {
     .sidebar-menu .sidebar-submenu {
-        padding-inline-start: 2.75rem;
+        padding-inline-start: 1.75rem;
     }
 }
 .sidebar-menu .sidebar-submenu li.active-page a {

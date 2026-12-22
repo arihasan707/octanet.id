@@ -1,18 +1,6 @@
 <x-admin.app-layout>
 
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-24">
-        <h6 class="fw-semibold mb-0">Pelanggan</h6>
-        <ul class="d-flex align-items-center gap-2">
-            <li class="fw-medium">
-                <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-1 hover-text-primary">
-                    <iconify-icon icon="solar:home-smile-angle-outline" class="icon text-lg"></iconify-icon>
-                    Dashboard
-                </a>
-            </li>
-            <li>-</li>
-            <li class="fw-medium">Pelanggan</li>
-        </ul>
-    </div>
+      <x-admin.breadcrumb title="Pelanggan" :items="[['label' => 'Master Data', 'url' => '#'], 'Pelanggan']" />
 
     <div class="row mb-3 mt-3">
         <div class="col-12 flex justify-end gap-3">
@@ -36,11 +24,6 @@
     </div>
 
     <div class="card basic-data-table">
-        <div class="card-header items-center">
-            <h5 class="card-title mb-0">Daftar Pelanggan</h5>
-        </div>
-
-
 
         <div class="card-body">
             <table class="table bordered-table mb-0" id="dataTable">

@@ -6,6 +6,7 @@ use App\Models\Agen;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Controller;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class PermintaanAgenBaruController extends Controller
 {
@@ -19,6 +20,39 @@ class PermintaanAgenBaruController extends Controller
             ->get();
 
         return view('admin.permintaan.agen', compact('data'));
+    }
+
+    public function verifikasi(Request $request, string $id)
+    {
+        $agen = Agen::findOrFail($id);
+
+        $validated = $request->validate([
+            'status'  => 'required|in:disetujui,ditolak',
+            'catatan' => 'required_if:status,ditolak|nullable|string|max:500',
+        ], [
+            'status.required'     => 'Pilih keputusan verifikasi.',
+            'catatan.required_if' => 'Alasan penolakan wajib diisi jika pengajuan ditolak.',
+        ]);
+
+        if ($validated['status'] === 'disetujui') {
+            $agen->update([
+                'status'    => 'disetujui',
+                'is_active' => true,
+                'catatan'   => null,
+            ]);
+
+            Alert::success('Berhasil', 'Agen berhasil disetujui dan diaktifkan.');
+        } else {
+            $agen->update([
+                'status'    => 'ditolak',
+                'is_active' => false,
+                'catatan'   => $validated['catatan'],
+            ]);
+
+            Alert::warning('Ditolak', 'Pengajuan agen ditolak.');
+        }
+
+        return redirect()->route('admin.req.agen');
     }
 
     /**

@@ -16,7 +16,7 @@ class ProductController extends Controller
     public function index()
     {
         $kategoris = Kategori::all();
-        $data = Product::with('kategori')->select('id', 'nama', 'kecepatan', 'harga', 'kategori_id')->orderBy('created_at', 'desc')->get();
+        $data = Product::with('kategori')->orderBy('created_at', 'desc')->get();
         return view('admin.product.index', compact('data', 'kategoris'));
     }
 
@@ -32,6 +32,18 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate([
+            'nama'            => 'required|string|max:255',
+            'kategori'        => 'required|exists:kategoris,id',
+            'harga'           => 'required',
+            'layanan'         => 'required|string|max:255',
+            'kecepatan'       => 'required|string|max:100',
+            'data_quota'      => 'required|string|max:100',
+            'akses_perangkat' => 'required|string|max:100',
+            'alat_wifi'       => 'required|string|max:100',
+            'biaya_pasang'    => 'required|string|max:100',
+        ]);
+
         $harga = parseRupiah($request->harga);
         Product::create([
             'kategori_id' => $request->kategori,
@@ -70,7 +82,35 @@ class ProductController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'nama'            => 'required|string|max:255',
+            'kategori'        => 'required|exists:kategoris,id',
+            'harga'           => 'required',
+            'layanan'         => 'required|string|max:255',
+            'kecepatan'       => 'required|string|max:100',
+            'data_quota'      => 'required|string|max:100',
+            'akses_perangkat' => 'required|string|max:100',
+            'alat_wifi'       => 'required|string|max:100',
+            'biaya_pasang'    => 'required|string|max:100',
+        ]);
+
+        $product = Product::findOrFail($id);
+        $harga   = parseRupiah($request->harga);
+
+        $product->update([
+            'kategori_id'     => $request->kategori,
+            'nama'            => $request->nama,
+            'layanan'         => $request->layanan,
+            'kecepatan'       => $request->kecepatan,
+            'data_quota'      => $request->data_quota,
+            'akses_perangkat' => $request->akses_perangkat,
+            'alat_wifi'       => $request->alat_wifi,
+            'biaya_pasang'    => $request->biaya_pasang,
+            'harga'           => $harga,
+        ]);
+
+        Alert::success('Berhasil', 'Data produk berhasil diperbarui.');
+        return redirect()->route('admin.product');
     }
 
     /**
